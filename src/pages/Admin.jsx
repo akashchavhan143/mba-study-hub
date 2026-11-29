@@ -740,7 +740,7 @@ export default function Admin() {
         <Alert
           className="admin-notice"
           message="Admin records are read-only in JSON mode"
-          description="Set SUPABASE and configure your Supabase keys to create, edit, and delete records."
+          description="Set  and configure your  keys to create, edit, and delete records."
           type="info"
           showIcon
         />
