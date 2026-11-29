@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sub1",
+    "semester_id": "sem1",
+    "code": "MA 501 MJ",
+    "name": "Managerial Accounting",
+    "description": "Managerial Accounting study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "sub2",
+    "semester_id": "sem1",
+    "code": "OB 502 MJ",
+    "name": "Organisational Behaviour",
+    "description": "Organisational Behaviour study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "sub3",
+    "semester_id": "sem1",
+    "code": "EAB 503 MJ",
+    "name": "Economic Analysis for Business Decisions",
+    "description": "Economic Analysis for Business Decisions study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 3,
+    "is_active": true
+  },
+  {
+    "id": "sub4",
+    "semester_id": "sem1",
+    "code": "BM 504 MJ",
+    "name": "Basics of Marketing",
+    "description": "Basics of Marketing study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "sub5",
+    "semester_id": "sem1",
+    "code": "BA 505 MJ",
+    "name": "Business Analytics",
+    "description": "Business Analytics study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "sub6",
+    "semester_id": "sem1",
+    "code": "DS 506 MJ",
+    "name": "Decision Science",
+    "description": "Decision Science study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 6,
+    "is_active": true
+  },
+  {
+    "id": "sub7",
+    "semester_id": "sem1",
+    "code": "MF 507 MJ",
+    "name": "Management Fundamentals",
+    "description": "Management Fundamentals study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 7,
+    "is_active": true
+  },
+  {
+    "id": "sub8",
+    "semester_id": "sem1",
+    "code": "IKS 508 MJ",
+    "name": "Indian Knowledge Systems",
+    "description": "Indian Knowledge Systems study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 8,
+    "is_active": true
+  },
+  {
+    "id": "sub9",
+    "semester_id": "sem1",
+    "code": "GE 01",
+    "name": "Business Communication-I",
+    "description": "Business Communication-I study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "sub10",
+    "semester_id": "sem1",
+    "code": "GE 02",
+    "name": "Technology Tools in Business Management-I",
+    "description": "Technology Tools in Business Management-I study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 10,
+    "is_active": true
+  },
+  {
+    "id": "sub11",
+    "semester_id": "sem1",
+    "code": "HR",
+    "name": "Human Rights / ESG",
+    "description": "Human Rights / ESG study material, syllabus and exam preparation.",
+    "icon": "BookOutlined",
+    "display_order": 11,
+    "is_active": true
+  },
+  {
+    "id": "sub12",
+    "semester_id": "sem2",
+    "code": "HRM 601 MJ",
+    "name": "Human Resource Management",
+    "description": "People management, talent development and workplace relations.",
+    "icon": "TeamOutlined",
+    "display_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "sub13",
+    "semester_id": "sem2",
+    "code": "FM 602 MJ",
+    "name": "Financial Management",
+    "description": "Financial planning, investment decisions and working capital management.",
+    "icon": "CalculatorOutlined",
+    "display_order": 2,
+    "is_active": true
+  }
+]

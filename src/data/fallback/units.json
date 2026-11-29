@@ -1,0 +1,718 @@
+﻿[
+    {
+        "id":  "sub1-u1",
+        "subject_id":  "sub1",
+        "unit_number":  1,
+        "title":  "Basic Concepts",
+        "description":  "Unit 1: Basic Concepts",
+        "display_order":  1,
+        "topics":  [
+                       "Basic Concepts",
+                       "SDD Concepts"
+                   ]
+    },
+    {
+        "id":  "sub1-u2",
+        "subject_id":  "sub1",
+        "unit_number":  2,
+        "title":  "Financial Statements",
+        "description":  "Unit 2: Financial Statements",
+        "display_order":  2,
+        "topics":  [
+                       "Financial Statements"
+                   ]
+    },
+    {
+        "id":  "sub1-u3",
+        "subject_id":  "sub1",
+        "unit_number":  3,
+        "title":  "Cost Accounting",
+        "description":  "Unit 3: Cost Accounting",
+        "display_order":  3,
+        "topics":  [
+                       "Cost Accounting"
+                   ]
+    },
+    {
+        "id":  "sub1-u4",
+        "subject_id":  "sub1",
+        "unit_number":  4,
+        "title":  "Marginal Costing",
+        "description":  "Unit 4: Marginal Costing",
+        "display_order":  4,
+        "topics":  [
+                       "Marginal Costing"
+                   ]
+    },
+    {
+        "id":  "sub1-u5",
+        "subject_id":  "sub1",
+        "unit_number":  5,
+        "title":  "Cost Control Techniques",
+        "description":  "Unit 5: Cost Control Techniques",
+        "display_order":  5,
+        "topics":  [
+                       "Cost Control Techniques"
+                   ]
+    },
+    {
+        "id":  "sub2-u1",
+        "subject_id":  "sub2",
+        "unit_number":  1,
+        "title":  "Fundamentals of OB",
+        "description":  "Unit 1: Fundamentals of OB",
+        "display_order":  1,
+        "topics":  [
+                       "Fundamentals of OB"
+                   ]
+    },
+    {
+        "id":  "sub2-u2",
+        "subject_id":  "sub2",
+        "unit_number":  2,
+        "title":  "Perception",
+        "description":  "Unit 2: Perception",
+        "display_order":  2,
+        "topics":  [
+                       "Perception"
+                   ]
+    },
+    {
+        "id":  "sub2-u3",
+        "subject_id":  "sub2",
+        "unit_number":  3,
+        "title":  "Motivation",
+        "description":  "Unit 3: Motivation",
+        "display_order":  3,
+        "topics":  [
+                       "Motivation"
+                   ]
+    },
+    {
+        "id":  "sub2-u4",
+        "subject_id":  "sub2",
+        "unit_number":  4,
+        "title":  "Group and Team Dynamics",
+        "description":  "Unit 4: Group and Team Dynamics",
+        "display_order":  4,
+        "topics":  [
+                       "Group and Team Dynamics"
+                   ]
+    },
+    {
+        "id":  "sub2-u5",
+        "subject_id":  "sub2",
+        "unit_number":  5,
+        "title":  "Workplace Stress and Organisational Change",
+        "description":  "Unit 5: Workplace Stress and Organisational Change",
+        "display_order":  5,
+        "topics":  [
+                       "Workplace Stress and Organisational Change"
+                   ]
+    },
+    {
+        "id":  "sub3-u1",
+        "subject_id":  "sub3",
+        "unit_number":  1,
+        "title":  "Managerial Economics",
+        "description":  "Unit 1: Managerial Economics",
+        "display_order":  1,
+        "topics":  [
+                       "Managerial Economics"
+                   ]
+    },
+    {
+        "id":  "sub3-u2",
+        "subject_id":  "sub3",
+        "unit_number":  2,
+        "title":  "Utility and Demand Analysis",
+        "description":  "Unit 2: Utility and Demand Analysis",
+        "display_order":  2,
+        "topics":  [
+                       "Utility and Demand Analysis"
+                   ]
+    },
+    {
+        "id":  "sub3-u3",
+        "subject_id":  "sub3",
+        "unit_number":  3,
+        "title":  "Supply and Market Equilibrium",
+        "description":  "Unit 3: Supply and Market Equilibrium",
+        "display_order":  3,
+        "topics":  [
+                       "Supply and Market Equilibrium"
+                   ]
+    },
+    {
+        "id":  "sub3-u4",
+        "subject_id":  "sub3",
+        "unit_number":  4,
+        "title":  "Revenue Analysis and Pricing Policies",
+        "description":  "Unit 4: Revenue Analysis and Pricing Policies",
+        "display_order":  4,
+        "topics":  [
+                       "Revenue Analysis and Pricing Policies"
+                   ]
+    },
+    {
+        "id":  "sub3-u5",
+        "subject_id":  "sub3",
+        "unit_number":  5,
+        "title":  "Consumption and Investment Functions",
+        "description":  "Unit 5: Consumption and Investment Functions",
+        "display_order":  5,
+        "topics":  [
+                       "Consumption and Investment Functions"
+                   ]
+    },
+    {
+        "id":  "sub4-u1",
+        "subject_id":  "sub4",
+        "unit_number":  1,
+        "title":  "Introduction to Marketing",
+        "description":  "Unit 1: Introduction to Marketing",
+        "display_order":  1,
+        "topics":  [
+                       "Introduction to Marketing"
+                   ]
+    },
+    {
+        "id":  "sub4-u2",
+        "subject_id":  "sub4",
+        "unit_number":  2,
+        "title":  "Consumer Behaviour",
+        "description":  "Unit 2: Consumer Behaviour",
+        "display_order":  2,
+        "topics":  [
+                       "Consumer Behaviour"
+                   ]
+    },
+    {
+        "id":  "sub4-u3",
+        "subject_id":  "sub4",
+        "unit_number":  3,
+        "title":  "Marketing Environment",
+        "description":  "Unit 3: Marketing Environment",
+        "display_order":  3,
+        "topics":  [
+                       "Marketing Environment"
+                   ]
+    },
+    {
+        "id":  "sub4-u4",
+        "subject_id":  "sub4",
+        "unit_number":  4,
+        "title":  "Segmentation, Target Marketing and Positioning",
+        "description":  "Unit 4: Segmentation, Target Marketing and Positioning",
+        "display_order":  4,
+        "topics":  [
+                       "Segmentation, Target Marketing and Positioning"
+                   ]
+    },
+    {
+        "id":  "sub4-u5",
+        "subject_id":  "sub4",
+        "unit_number":  5,
+        "title":  "Marketing Mix",
+        "description":  "Unit 5: Marketing Mix",
+        "display_order":  5,
+        "topics":  [
+                       "Marketing Mix"
+                   ]
+    },
+    {
+        "id":  "sub5-u1",
+        "subject_id":  "sub5",
+        "unit_number":  1,
+        "title":  "Business Analytics Basics",
+        "description":  "Unit 1: Business Analytics Basics",
+        "display_order":  1,
+        "topics":  [
+                       "Business Analytics Basics"
+                   ]
+    },
+    {
+        "id":  "sub5-u2",
+        "subject_id":  "sub5",
+        "unit_number":  2,
+        "title":  "Analytical Decision-Making",
+        "description":  "Unit 2: Analytical Decision-Making",
+        "display_order":  2,
+        "topics":  [
+                       "Analytical Decision-Making"
+                   ]
+    },
+    {
+        "id":  "sub5-u3",
+        "subject_id":  "sub5",
+        "unit_number":  3,
+        "title":  "Business Analytics in Marketing and Finance",
+        "description":  "Unit 3: Business Analytics in Marketing and Finance",
+        "display_order":  3,
+        "topics":  [
+                       "Business Analytics in Marketing and Finance"
+                   ]
+    },
+    {
+        "id":  "sub5-u4",
+        "subject_id":  "sub5",
+        "unit_number":  4,
+        "title":  "Business Analytics in HR and Operations",
+        "description":  "Unit 4: Business Analytics in HR and Operations",
+        "display_order":  4,
+        "topics":  [
+                       "Business Analytics in HR and Operations"
+                   ]
+    },
+    {
+        "id":  "sub5-u5",
+        "subject_id":  "sub5",
+        "unit_number":  5,
+        "title":  "Business Analytics in Healthcare and Agribusiness",
+        "description":  "Unit 5: Business Analytics in Healthcare and Agribusiness",
+        "display_order":  5,
+        "topics":  [
+                       "Business Analytics in Healthcare and Agribusiness"
+                   ]
+    },
+    {
+        "id":  "sub6-u1",
+        "subject_id":  "sub6",
+        "unit_number":  1,
+        "title":  "Introduction to Decision Science and quantitative techniques",
+        "description":  "Unit 1: Introduction to Decision Science and quantitative techniques",
+        "display_order":  1,
+        "topics":  [
+                       "Introduction to Decision Science and quantitative techniques"
+                   ]
+    },
+    {
+        "id":  "sub6-u2",
+        "subject_id":  "sub6",
+        "unit_number":  2,
+        "title":  "Transportation Problems",
+        "description":  "Unit 2: Transportation Problems",
+        "display_order":  2,
+        "topics":  [
+                       "Transportation Problems"
+                   ]
+    },
+    {
+        "id":  "sub6-u3",
+        "subject_id":  "sub6",
+        "unit_number":  3,
+        "title":  "Assignment Problems",
+        "description":  "Unit 3: Assignment Problems",
+        "display_order":  3,
+        "topics":  [
+                       "Assignment Problems"
+                   ]
+    },
+    {
+        "id":  "sub6-u4",
+        "subject_id":  "sub6",
+        "unit_number":  4,
+        "title":  "Decision Theory and Game Theory",
+        "description":  "Unit 4: Decision Theory and Game Theory",
+        "display_order":  4,
+        "topics":  [
+                       "Decision Theory and Game Theory"
+                   ]
+    },
+    {
+        "id":  "sub6-u5",
+        "subject_id":  "sub6",
+        "unit_number":  5,
+        "title":  "PERT and CPM",
+        "description":  "Unit 5: PERT and CPM",
+        "display_order":  5,
+        "topics":  [
+                       "PERT and CPM"
+                   ]
+    },
+    {
+        "id":  "sub7-u1",
+        "subject_id":  "sub7",
+        "unit_number":  1,
+        "title":  "Basic Concepts",
+        "description":  "Unit 1: Basic Concepts",
+        "display_order":  1,
+        "topics":  [
+                       "Basic Concepts"
+                   ]
+    },
+    {
+        "id":  "sub7-u2",
+        "subject_id":  "sub7",
+        "unit_number":  2,
+        "title":  "Planning",
+        "description":  "Unit 2: Planning",
+        "display_order":  2,
+        "topics":  [
+                       "Planning"
+                   ]
+    },
+    {
+        "id":  "sub7-u3",
+        "subject_id":  "sub7",
+        "unit_number":  3,
+        "title":  "Organising",
+        "description":  "Unit 3: Organising",
+        "display_order":  3,
+        "topics":  [
+                       "Organising"
+                   ]
+    },
+    {
+        "id":  "sub7-u4",
+        "subject_id":  "sub7",
+        "unit_number":  4,
+        "title":  "Decision-Making",
+        "description":  "Unit 4: Decision-Making",
+        "display_order":  4,
+        "topics":  [
+                       "Decision-Making"
+                   ]
+    },
+    {
+        "id":  "sub7-u5",
+        "subject_id":  "sub7",
+        "unit_number":  5,
+        "title":  "Controlling",
+        "description":  "Unit 5: Controlling",
+        "display_order":  5,
+        "topics":  [
+                       "Controlling"
+                   ]
+    },
+    {
+        "id":  "sub8-u1",
+        "subject_id":  "sub8",
+        "unit_number":  1,
+        "title":  "Leadership and Organisational Behaviour from the Bhagavad Gita",
+        "description":  "Unit 1: Leadership and Organisational Behaviour from the Bhagavad Gita",
+        "display_order":  1,
+        "topics":  [
+                       "Leadership and Organisational Behaviour from the Bhagavad Gita"
+                   ]
+    },
+    {
+        "id":  "sub8-u2",
+        "subject_id":  "sub8",
+        "unit_number":  2,
+        "title":  "Lessons from the Life of Chhatrapati Shivaji Maharaj",
+        "description":  "Unit 2: Lessons from the Life of Chhatrapati Shivaji Maharaj",
+        "display_order":  2,
+        "topics":  [
+                       "Lessons from the Life of Chhatrapati Shivaji Maharaj"
+                   ]
+    },
+    {
+        "id":  "sub8-u3",
+        "subject_id":  "sub8",
+        "unit_number":  3,
+        "title":  "Comparative Analysis of Indian Knowledge Systems and Western Management Theories",
+        "description":  "Unit 3: Comparative Analysis of Indian Knowledge Systems and Western Management Theories",
+        "display_order":  3,
+        "topics":  [
+                       "Comparative Analysis of Indian Knowledge Systems and Western Management Theories"
+                   ]
+    },
+    {
+        "id":  "sub8-u4",
+        "subject_id":  "sub8",
+        "unit_number":  4,
+        "title":  "Indigenous Management Practices â€” Jugaad, principles and applications",
+        "description":  "Unit 4: Indigenous Management Practices â€” Jugaad, principles and applications",
+        "display_order":  4,
+        "topics":  [
+                       "Indigenous Management Practices â€” Jugaad, principles and applications"
+                   ]
+    },
+    {
+        "id":  "sub8-u5",
+        "subject_id":  "sub8",
+        "unit_number":  5,
+        "title":  "Role of Family and Community in Indian Business Practices",
+        "description":  "Unit 5: Role of Family and Community in Indian Business Practices",
+        "display_order":  5,
+        "topics":  [
+                       "Role of Family and Community in Indian Business Practices"
+                   ]
+    },
+    {
+        "id":  "sub9-u1",
+        "subject_id":  "sub9",
+        "unit_number":  1,
+        "title":  "Basics of Communication",
+        "description":  "Unit 1: Basics of Communication",
+        "display_order":  1,
+        "topics":  [
+                       "Basics of Communication"
+                   ]
+    },
+    {
+        "id":  "sub9-u2",
+        "subject_id":  "sub9",
+        "unit_number":  2,
+        "title":  "Speaking",
+        "description":  "Unit 2: Speaking",
+        "display_order":  2,
+        "topics":  [
+                       "Speaking"
+                   ]
+    },
+    {
+        "id":  "sub9-u3",
+        "subject_id":  "sub9",
+        "unit_number":  3,
+        "title":  "Soft Skills",
+        "description":  "Unit 3: Soft Skills",
+        "display_order":  3,
+        "topics":  [
+                       "Soft Skills"
+                   ]
+    },
+    {
+        "id":  "sub9-u4",
+        "subject_id":  "sub9",
+        "unit_number":  4,
+        "title":  "Presentation Skills",
+        "description":  "Unit 4: Presentation Skills",
+        "display_order":  4,
+        "topics":  [
+                       "Presentation Skills"
+                   ]
+    },
+    {
+        "id":  "sub9-u5",
+        "subject_id":  "sub9",
+        "unit_number":  5,
+        "title":  "Interviews",
+        "description":  "Unit 5: Interviews",
+        "display_order":  5,
+        "topics":  [
+                       "Interviews"
+                   ]
+    },
+    {
+        "id":  "sub10-u1",
+        "subject_id":  "sub10",
+        "unit_number":  1,
+        "title":  "MS Word and MS PowerPoint",
+        "description":  "Unit 1: MS Word and MS PowerPoint",
+        "display_order":  1,
+        "topics":  [
+                       "MS Word and MS PowerPoint"
+                   ]
+    },
+    {
+        "id":  "sub10-u2",
+        "subject_id":  "sub10",
+        "unit_number":  2,
+        "title":  "Excel Basics, Part 1",
+        "description":  "Unit 2: Excel Basics, Part 1",
+        "display_order":  2,
+        "topics":  [
+                       "Excel Basics, Part 1"
+                   ]
+    },
+    {
+        "id":  "sub10-u3",
+        "subject_id":  "sub10",
+        "unit_number":  3,
+        "title":  "Excel Basics, Part 2",
+        "description":  "Unit 3: Excel Basics, Part 2",
+        "display_order":  3,
+        "topics":  [
+                       "Excel Basics, Part 2"
+                   ]
+    },
+    {
+        "id":  "sub10-u4",
+        "subject_id":  "sub10",
+        "unit_number":  4,
+        "title":  "CRM and Communication Tools",
+        "description":  "Unit 4: CRM and Communication Tools",
+        "display_order":  4,
+        "topics":  [
+                       "CRM and Communication Tools"
+                   ]
+    },
+    {
+        "id":  "sub10-u5",
+        "subject_id":  "sub10",
+        "unit_number":  5,
+        "title":  "Artificial Intelligence, Project Management and Marketing Tools",
+        "description":  "Unit 5: Artificial Intelligence, Project Management and Marketing Tools",
+        "display_order":  5,
+        "topics":  [
+                       "Artificial Intelligence, Project Management and Marketing Tools"
+                   ]
+    },
+    {
+        "id":  "sub11-u1",
+        "subject_id":  "sub11",
+        "unit_number":  1,
+        "title":  "Human rights and labour standards",
+        "description":  "Unit 1: Human rights and labour standards",
+        "display_order":  1,
+        "topics":  [
+                       "Human rights and labour standards"
+                   ]
+    },
+    {
+        "id":  "sub11-u2",
+        "subject_id":  "sub11",
+        "unit_number":  2,
+        "title":  "Diversity, equity and inclusion in the workplace",
+        "description":  "Unit 2: Diversity, equity and inclusion in the workplace",
+        "display_order":  2,
+        "topics":  [
+                       "Diversity, equity and inclusion in the workplace"
+                   ]
+    },
+    {
+        "id":  "sub11-u3",
+        "subject_id":  "sub11",
+        "unit_number":  3,
+        "title":  "Corporate social responsibility",
+        "description":  "Unit 3: Corporate social responsibility",
+        "display_order":  3,
+        "topics":  [
+                       "Corporate social responsibility"
+                   ]
+    },
+    {
+        "id":  "sub11-u4",
+        "subject_id":  "sub11",
+        "unit_number":  4,
+        "title":  "Community engagement and philanthropy",
+        "description":  "Unit 4: Community engagement and philanthropy",
+        "display_order":  4,
+        "topics":  [
+                       "Community engagement and philanthropy"
+                   ]
+    },
+    {
+        "id":  "sub11-u5",
+        "subject_id":  "sub11",
+        "unit_number":  5,
+        "title":  "Related ESG social responsibility concepts",
+        "description":  "Unit 5: Related ESG social responsibility concepts",
+        "display_order":  5,
+        "topics":  [
+                       "Related ESG social responsibility concepts"
+                   ]
+    },
+    {
+        "id":  "sub12-u1",
+        "subject_id":  "sub12",
+        "unit_number":  1,
+        "title":  "Human Resource Management: concepts and context",
+        "description":  "Unit 1: Human Resource Management: concepts and context",
+        "display_order":  1,
+        "topics":  [
+                       "HRM concepts, scope and strategic role"
+                   ]
+    },
+    {
+        "id":  "sub12-u2",
+        "subject_id":  "sub12",
+        "unit_number":  2,
+        "title":  "Human resource planning and job analysis",
+        "description":  "Unit 2: Human resource planning and job analysis",
+        "display_order":  2,
+        "topics":  [
+                       "Workforce forecasting and job analysis"
+                   ]
+    },
+    {
+        "id":  "sub12-u3",
+        "subject_id":  "sub12",
+        "unit_number":  3,
+        "title":  "Recruitment, selection and onboarding",
+        "description":  "Unit 3: Recruitment, selection and onboarding",
+        "display_order":  3,
+        "topics":  [
+                       "Recruitment sources and selection methods"
+                   ]
+    },
+    {
+        "id":  "sub12-u4",
+        "subject_id":  "sub12",
+        "unit_number":  4,
+        "title":  "Learning, development and performance management",
+        "description":  "Unit 4: Learning, development and performance management",
+        "display_order":  4,
+        "topics":  [
+                       "Training methods and performance appraisal"
+                   ]
+    },
+    {
+        "id":  "sub12-u5",
+        "subject_id":  "sub12",
+        "unit_number":  5,
+        "title":  "Compensation, employee relations and wellbeing",
+        "description":  "Unit 5: Compensation, employee relations and wellbeing",
+        "display_order":  5,
+        "topics":  [
+                       "Pay structures, employee relations and wellbeing"
+                   ]
+    },
+    {
+        "id":  "sub13-u1",
+        "subject_id":  "sub13",
+        "unit_number":  1,
+        "title":  "Introduction to financial management",
+        "description":  "Unit 1: Introduction to financial management",
+        "display_order":  1,
+        "topics":  [
+                       "Objectives and scope of financial management"
+                   ]
+    },
+    {
+        "id":  "sub13-u2",
+        "subject_id":  "sub13",
+        "unit_number":  2,
+        "title":  "Time value of money and valuation",
+        "description":  "Unit 2: Time value of money and valuation",
+        "display_order":  2,
+        "topics":  [
+                       "Present value, future value and valuation"
+                   ]
+    },
+    {
+        "id":  "sub13-u3",
+        "subject_id":  "sub13",
+        "unit_number":  3,
+        "title":  "Capital budgeting and investment decisions",
+        "description":  "Unit 3: Capital budgeting and investment decisions",
+        "display_order":  3,
+        "topics":  [
+                       "Capital budgeting methods and project analysis"
+                   ]
+    },
+    {
+        "id":  "sub13-u4",
+        "subject_id":  "sub13",
+        "unit_number":  4,
+        "title":  "Cost of capital and capital structure",
+        "description":  "Unit 4: Cost of capital and capital structure",
+        "display_order":  4,
+        "topics":  [
+                       "Cost of capital and financing mix"
+                   ]
+    },
+    {
+        "id":  "sub13-u5",
+        "subject_id":  "sub13",
+        "unit_number":  5,
+        "title":  "Working capital and dividend decisions",
+        "description":  "Unit 5: Working capital and dividend decisions",
+        "display_order":  5,
+        "topics":  [
+                       "Working capital cycle and dividend policy"
+                   ]
+    }
+]

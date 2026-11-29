@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sem1",
+    "name": "Semester 1",
+    "code": "SEM-1",
+    "description": "MBA Semester 1 syllabus and study resources",
+    "display_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "sem2",
+    "name": "Semester 2",
+    "code": "SEM-2",
+    "description": "MBA Semester 2 syllabus and study resources",
+    "display_order": 2,
+    "is_active": true
+  }
+]
