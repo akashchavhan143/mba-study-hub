@@ -37,4 +37,4 @@ See `src/data/fallback/` for the JSON shape.
 
 React UI -> dataService -> SupabaseProvider OR JsonProvider.
 
-Change only `VITE_DATA_SOURCE` to switch providers. JSON is read-only fallback; admin writes should target Supabase.
+Change only `` to switch providers. JSON is read-only fallback; admin writes should target Supabase.
