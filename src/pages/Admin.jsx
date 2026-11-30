@@ -48,6 +48,13 @@ const difficulties = [
   { value: "HARD", label: "Hard" },
 ];
 
+const normalizeTopics = (value) => {
+  const topics = Array.isArray(value)
+    ? value
+    : String(value || "").split(/[\r\n,]+/);
+  return topics.map((topic) => topic.trim()).filter(Boolean);
+};
+
 function Manager({
   table,
   title,
@@ -82,14 +89,13 @@ function Manager({
   };
   const openEdit = (row) => {
     const initial = { ...row };
-    if (table === "units")
-      initial.topics = Array.isArray(row.topics) ? row.topics.join("\n") : "";
+    if (table === "units") initial.topics = normalizeTopics(row.topics);
     if (table === "subjects")
       initial.units = (options.unitRows || [])
         .filter((unit) => unit.subject_id === row.id)
         .map((unit) => ({
           ...unit,
-          topics: Array.isArray(unit.topics) ? unit.topics.join("\n") : "",
+          topics: normalizeTopics(unit.topics),
         }));
     form.resetFields();
     form.setFieldsValue(initial);
@@ -98,11 +104,7 @@ function Manager({
   };
   const save = async (values) => {
     const payload = { ...values };
-    if (table === "units")
-      payload.topics = (values.topics || "")
-        .split(/\r?\n/)
-        .map((topic) => topic.trim())
-        .filter(Boolean);
+    if (table === "units") payload.topics = normalizeTopics(values.topics);
     setSaving(true);
     try {
       if (onSave) await onSave(payload, editing);
@@ -186,9 +188,7 @@ function Manager({
             <div className="admin-unit-fields">
               <div className="admin-form-subhead">
                 <strong>Subject units</strong>
-                <span>
-                  Topics are stored as a string array, entered one per line.
-                </span>
+                <span>Add topics as tags, separated by commas.</span>
               </div>
               {items.map((item, index) => {
                 const hasSavedUnit = Boolean(
@@ -223,6 +223,7 @@ function Manager({
                     <Form.Item
                       name={[item.name, "title"]}
                       label="Unit title"
+                      className="subject-unit-title"
                       rules={[{ required: true }]}
                     >
                       <Input placeholder="Unit title" />
@@ -230,16 +231,23 @@ function Manager({
                     <Form.Item
                       name={[item.name, "description"]}
                       label="Description"
+                      className="subject-unit-description"
                     >
                       <Input.TextArea
-                        rows={2}
+                        rows={1}
                         placeholder="Optional description"
                       />
                     </Form.Item>
-                    <Form.Item name={[item.name, "topics"]} label="Topics">
-                      <Input.TextArea
-                        rows={3}
-                        placeholder="Enter one topic per line"
+                    <Form.Item
+                      name={[item.name, "topics"]}
+                      label="Topics"
+                      className="subject-unit-topics"
+                    >
+                      <Select
+                        mode="tags"
+                        tokenSeparators={[","]}
+                        open={false}
+                        placeholder="Type a topic, then press Enter or comma"
                       />
                     </Form.Item>
                   </div>
@@ -247,7 +255,7 @@ function Manager({
               })}
               <Button
                 type="dashed"
-                onClick={() => add({ title: "", description: "", topics: "" })}
+                onClick={() => add({ title: "", description: "", topics: [] })}
                 icon={<PlusOutlined />}
                 block
               >
@@ -262,6 +270,15 @@ function Manager({
         <Input.TextArea
           rows={field.rows || 3}
           placeholder={field.placeholder}
+        />
+      );
+    if (field.type === "topics")
+      return (
+        <Select
+          mode="tags"
+          tokenSeparators={[","]}
+          open={false}
+          placeholder="Type a topic, then press Enter or comma"
         />
       );
     if (field.type === "number")
@@ -313,6 +330,9 @@ function Manager({
         locale={{ emptyText: `No ${title.toLowerCase()} records yet` }}
       />
       <Modal
+        className={
+          table === "subjects" ? "subject-manager-modal" : "admin-manager-modal"
+        }
         title={`${editing ? "Edit" : "Add"} ${title}`}
         open={open}
         onCancel={() => {
@@ -324,17 +344,28 @@ function Manager({
         confirmLoading={saving}
         okText={editing ? "Save changes" : `Add ${title}`}
         destroyOnClose
-        width={720}
+        width={table === "subjects" ? 820 : 720}
       >
-        <Form form={form} layout="vertical" onFinish={save}>
+        <Form
+          form={form}
+          layout="vertical"
+          onFinish={save}
+          className={table === "subjects" ? "subject-manager-form" : ""}
+        >
           {fields.map((field) =>
             field.type === "units" ? (
-              <div key={field.name}>{renderField(field)}</div>
+              <div
+                key={field.name}
+                className={table === "subjects" ? "subject-units-field" : ""}
+              >
+                {renderField(field)}
+              </div>
             ) : (
               <Form.Item
                 key={field.name}
                 name={field.name}
                 label={field.label}
+                className={field.className || ""}
                 rules={
                   field.required
                     ? [
@@ -424,10 +455,7 @@ export default function Admin() {
       if (!retainedIds.includes(oldUnit.id))
         await supabaseAdminService.delete("units", oldUnit.id);
     for (const [index, unit] of unitRows.entries()) {
-      const topics = (unit.topics || "")
-        .split(/\r?\n/)
-        .map((topic) => topic.trim())
-        .filter(Boolean);
+      const topics = normalizeTopics(unit.topics);
       const payload = {
         subject_id: subject.id,
         unit_number: index + 1,
@@ -488,7 +516,7 @@ export default function Admin() {
           options={{ semesters: semesterOptions, unitRows: units }}
           defaults={{
             semester_id: selectedSemesterId,
-            units: [{ title: "", description: "", topics: "" }],
+            units: [{ title: "", description: "", topics: [] }],
           }}
           fields={[
             {
@@ -496,15 +524,36 @@ export default function Admin() {
               label: "Semester",
               type: "select",
               source: "semesters",
+              className: "subject-semester-field",
               required: true,
             },
-            { name: "code", label: "Subject code", required: true },
-            { name: "name", label: "Subject name", required: true },
+            {
+              name: "code",
+              label: "Subject code",
+              className: "subject-half-field",
+              required: true,
+            },
+            {
+              name: "name",
+              label: "Subject name",
+              className: "subject-half-field",
+              required: true,
+            },
             {
               name: "description",
               label: "Description",
               type: "textarea",
               rows: 2,
+              className: "subject-full-field",
+            },
+            {
+              name: "note",
+              label: "Home card note",
+              type: "textarea",
+              rows: 2,
+              className: "subject-full-field",
+              placeholder:
+                "Optional note displayed on this subject's home card",
             },
             { name: "units", label: "Units", type: "units" },
           ]}
@@ -517,6 +566,7 @@ export default function Admin() {
               render: (id) =>
                 semesters.find((row) => row.id === id)?.name || "—",
             },
+            { name: "note", title: "Home card note" },
             {
               name: "id",
               title: "Units",
@@ -543,7 +593,7 @@ export default function Admin() {
           reload={reload}
           addMethod="addUnit"
           options={{ subjects: subjectOptions }}
-          defaults={{ topics: "" }}
+          defaults={{ topics: [] }}
           fields={[
             {
               name: "subject_id",
@@ -563,9 +613,8 @@ export default function Admin() {
             { name: "description", label: "Description", type: "textarea" },
             {
               name: "topics",
-              label: "Topics, one per line",
-              type: "textarea",
-              rows: 4,
+              label: "Topics",
+              type: "topics",
             },
           ]}
           columns={[

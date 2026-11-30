@@ -12,9 +12,9 @@ import {
   LinkOutlined,
   LinkedinOutlined,
   MailOutlined,
+  PhoneOutlined,
   ReadOutlined,
   TeamOutlined,
-  XOutlined,
   YoutubeOutlined,
 } from "@ant-design/icons";
 import profile from "../data/profile.json";
@@ -24,7 +24,7 @@ const socialIcons = {
   Instagram: <InstagramOutlined />,
   GitHub: <GithubOutlined />,
   Facebook: <FacebookOutlined />,
-  X: <XOutlined />,
+  Phone: <PhoneOutlined />,
   YouTube: <YoutubeOutlined />,
   Website: <GlobalOutlined />,
   Email: <MailOutlined />,

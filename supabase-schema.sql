@@ -1,7 +1,8 @@
 create extension if not exists pgcrypto;
 
 create table if not exists semesters (id uuid primary key default gen_random_uuid(), name text not null, code text, description text, display_order int default 0, is_active boolean default true, created_at timestamptz default now(), updated_at timestamptz default now());
-create table if not exists subjects (id uuid primary key default gen_random_uuid(), semester_id uuid not null references semesters(id) on delete cascade, code text not null, name text not null, description text, icon text, display_order int default 0, is_active boolean default true, created_at timestamptz default now(), updated_at timestamptz default now());
+create table if not exists subjects (id uuid primary key default gen_random_uuid(), semester_id uuid not null references semesters(id) on delete cascade, code text not null, name text not null, description text, note text, icon text, display_order int default 0, is_active boolean default true, created_at timestamptz default now(), updated_at timestamptz default now());
+alter table subjects add column if not exists note text;
 create table if not exists units (id uuid primary key default gen_random_uuid(), subject_id uuid not null references subjects(id) on delete cascade, unit_number int not null, title text not null, description text, topics text[] not null default '{}', display_order int default 0, created_at timestamptz default now(), updated_at timestamptz default now());
 alter table units add column if not exists topics text[] not null default '{}';
 

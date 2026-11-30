@@ -24,7 +24,7 @@ The frontend uses `dataService.js` and never calls Supabase directly from pages.
 ### Suggested Supabase tables
 
 - semesters: id, name, code, description, display_order, is_active
-- subjects: id, semester_id, code, name, description, icon, display_order, is_active
+- subjects: id, semester_id, code, name, description, note, icon, display_order, is_active
 - units: id, subject_id, unit_number, title, description, topics (text array), display_order
 - questions: id, unit_id, topic, question, question_type, answer, difficulty, marks
 - study_resources: id, unit_id, resource_type, title, content, display_order

@@ -5,6 +5,7 @@
     "code": "MA 501 MJ",
     "name": "Managerial Accounting",
     "description": "Managerial Accounting study material, syllabus and exam preparation.",
+    "note": "Numericals: Final accounts, cost sheets, marginal costing, budgets & material variances",
     "icon": "BookOutlined",
     "display_order": 1,
     "is_active": true
@@ -105,6 +106,7 @@
     "code": "HR",
     "name": "Human Rights / ESG",
     "description": "Human Rights / ESG study material, syllabus and exam preparation.",
+    "note": "Human Rights is covered under the Social Responsibility unit of Environmental, Social, and Governance (ESG) (GE 03) as per PDF pages 36-37.",
     "icon": "BookOutlined",
     "display_order": 11,
     "is_active": true

@@ -35,9 +35,6 @@ const icons = [
   LaptopOutlined,
   ToolOutlined,
 ];
-const numerical =
-  "Final accounts, cost sheets, marginal costing, budgets & material variances";
-
 export default function Dashboard() {
   const { selectedSemesterId, semesters: appSemesters } =
     useContext(SemesterContext);
@@ -79,7 +76,7 @@ export default function Dashboard() {
     () =>
       semesterSubjects.filter((s) => {
         const units = unitsBySubject[s.id] || [];
-        return `${s.name} ${s.code} ${units.map((u) => u.title).join(" ")}`
+        return `${s.name} ${s.code} ${s.note || ""} ${units.map((u) => u.title).join(" ")}`
           .toLowerCase()
           .includes(q.toLowerCase());
       }),
@@ -187,12 +184,10 @@ export default function Dashboard() {
                   </li>
                 ))}
               </ul>
-              {!humanRights && subjectIndex === 0 && (
+              {!humanRights && s.note && (
                 <div className="numerical-note">
                   <BookOutlined />
-                  <span>
-                    <b>Numericals:</b> {numerical}
-                  </span>
+                  <span>{s.note.includes(":") ? <><b>{s.note.slice(0, s.note.indexOf(":") + 1)}</b>{s.note.slice(s.note.indexOf(":") + 1)}</> : s.note}</span>
                 </div>
               )}
               <Link className="details-link" to={`/subject/${s.id}`}>
@@ -200,16 +195,12 @@ export default function Dashboard() {
                   View Details <ArrowRightOutlined />
                 </Button>
               </Link>
-              {humanRights && (
+              {humanRights && s.note && (
                 <aside className="human-note">
                   <b>
                     <InfoCircleOutlined /> Note
                   </b>
-                  <p>
-                    Human Rights is covered under the Social Responsibility unit
-                    of Environmental, Social, and Governance (ESG) (GE 03) as
-                    per PDF pages 36â€“37.
-                  </p>
+                  <p>{s.note}</p>
                 </aside>
               )}
             </article>
@@ -223,7 +214,8 @@ export default function Dashboard() {
       </section>
       <footer className="study-footer">
         <div className="footer-brand">
-          <span>â—†</span>
+          {/* MBA RELATED ICON */}
+          <ReadOutlined />
           MBA Study Hub
         </div>
         <div className="footer-links">
