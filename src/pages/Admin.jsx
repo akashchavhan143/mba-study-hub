@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Card,
+  Empty,
   Form,
   Input,
   InputNumber,
@@ -11,25 +12,33 @@ import {
   Select,
   Space,
   Table,
+  Tag,
   Tabs,
   Typography,
   message,
 } from "antd";
 import {
   BookOutlined,
+  CheckOutlined,
+  CloseOutlined,
   DeleteOutlined,
   EditOutlined,
+  EyeOutlined,
   FileTextOutlined,
   MinusCircleOutlined,
   PlusOutlined,
   ReadOutlined,
   SettingOutlined,
+  TeamOutlined,
 } from "@ant-design/icons";
 import { dataService } from "../services/dataService";
 import { supabaseAdminService } from "../services/supabaseAdminService";
 import { SemesterContext } from "../context/SemesterContext";
 import { appConfig } from "../config/appConfig";
 import { supabase } from "../lib/supabaseClient";
+import MarkdownViewer from "../components/MarkdownViewer";
+import StudyMaterialsLibrary from "../components/StudyMaterialsLibrary";
+import AdminUsers from "./AdminUsers";
 
 const resourceTypes = [
   { value: "NOTE", label: "Notes" },
@@ -73,8 +82,11 @@ function Manager({
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const unitForQuestion = Form.useWatch("unit_id", form);
+  const markdownContent = Form.useWatch("content", form);
   const getOptions = (field) =>
-    field.name === "topic" && table === "questions"
+    field.name === "unit_id" && table === "unit_short_notes"
+      ? (options[field.source] || []).filter(option => !rows.some(row => row.unit_id === option.value) || editing?.unit_id === option.value)
+      : field.name === "topic" && table === "questions"
       ? (
           options.unitRows?.find((unit) => unit.id === unitForQuestion)
             ?.topics || []
@@ -109,7 +121,7 @@ function Manager({
     try {
       if (onSave) await onSave(payload, editing);
       else if (editing)
-        await supabaseAdminService.update(table, editing.id, payload);
+        await supabaseAdminService.update(table, table === "unit_short_notes" ? editing.unit_id : editing.id, payload);
       else await supabaseAdminService[addMethod](payload);
       message.success(`${title} ${editing ? "updated" : "added"}`);
       setEditing(null);
@@ -123,7 +135,7 @@ function Manager({
   };
   const remove = async (row) => {
     try {
-      await supabaseAdminService.delete(table, row.id);
+      await supabaseAdminService.delete(table, table === "unit_short_notes" ? row.unit_id : row.id);
       message.success(`${title} deleted`);
       await reload();
     } catch (error) {
@@ -149,7 +161,7 @@ function Manager({
     render: (_, row) => (
       <Space>
         <Button
-          disabled={readOnly}
+          disabled={readOnly || (table === "unit_short_notes" && rows.length >= (options.unit_id || []).length)}
           aria-label={`Edit ${title}`}
           icon={<EditOutlined />}
           onClick={() => openEdit(row)}
@@ -265,10 +277,10 @@ function Manager({
           )}
         </Form.List>
       );
-    if (field.type === "textarea")
+    if (field.type === "textarea" || field.type === "markdown")
       return (
         <Input.TextArea
-          rows={field.rows || 3}
+          rows={field.rows || (field.type === "markdown" ? 10 : 3)}
           placeholder={field.placeholder}
         />
       );
@@ -322,7 +334,7 @@ function Manager({
       </div>
       <Table
         size="small"
-        rowKey="id"
+      rowKey={table === "unit_short_notes" ? "unit_id" : "id"}
         columns={tableColumns}
         dataSource={rows}
         pagination={{ pageSize: 7, hideOnSinglePage: true }}
@@ -361,8 +373,8 @@ function Manager({
                 {renderField(field)}
               </div>
             ) : (
+              <React.Fragment key={field.name}>
               <Form.Item
-                key={field.name}
                 name={field.name}
                 label={field.label}
                 className={field.className || ""}
@@ -379,6 +391,13 @@ function Manager({
               >
                 {renderField(field)}
               </Form.Item>
+              {field.type === "markdown" && (
+                <div className="admin-markdown-preview">
+                  <Typography.Text type="secondary">Markdown preview</Typography.Text>
+                  <Card size="small"><MarkdownViewer content={markdownContent || ""} /></Card>
+                </div>
+              )}
+              </React.Fragment>
             ),
           )}
         </Form>
@@ -387,13 +406,70 @@ function Manager({
   );
 }
 
-export default function Admin() {
+function ModerationQueue({ resources, questions, semesters, subjects, units, adminId, reload }) {
+  const [rejectForm] = Form.useForm();
+  const [rejecting, setRejecting] = useState(null);
+  const [viewing, setViewing] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const pending = [
+    ...resources.filter(row => row.status === "PENDING").map(row => ({ ...row, content_table: "study_resources", content_kind: row.resource_type || "RESOURCE", summary: row.title })),
+    ...questions.filter(row => row.status === "PENDING").map(row => ({ ...row, content_table: "questions", content_kind: "QUESTION", summary: row.question })),
+  ].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+  const review = async (row, status, reason = null) => {
+    setSaving(true);
+    try {
+      await supabaseAdminService.update(row.content_table, row.id, {
+        status,
+        rejection_reason: status === "REJECTED" ? reason?.trim() || null : null,
+        reviewed_by: adminId,
+        reviewed_at: new Date().toISOString(),
+      });
+      message.success(`Submission ${status.toLowerCase()}`);
+      setRejecting(null);
+      setViewing(null);
+      rejectForm.resetFields();
+      await reload();
+    } catch (error) { message.error(error.message || "Could not review submission"); }
+    finally { setSaving(false); }
+  };
+  const deleteSubmission = async row => {
+    setSaving(true);
+    try {
+      await supabaseAdminService.delete(row.content_table, row.id);
+      message.success("Submission deleted");
+      setViewing(null);
+      await reload();
+    } catch (error) { message.error(error.message || "Could not delete submission"); }
+    finally { setSaving(false); }
+  };
+  const hierarchyFor = row => {
+    const unit = units.find(item => item.id === row.unit_id);
+    const subject = subjects.find(item => item.id === unit?.subject_id);
+    const semester = semesters.find(item => item.id === subject?.semester_id);
+    return { unit, subject, semester };
+  };
+  const columns = [
+    { title: "Type", dataIndex: "content_kind", key: "content_kind", render: value => value === "QUESTION" ? "Question" : resourceTypes.find(type => type.value === value)?.label || value },
+    { title: "Submission", dataIndex: "summary", key: "summary", ellipsis: true },
+    { title: "Submitted", dataIndex: "created_at", key: "created_at", render: value => value ? new Date(value).toLocaleDateString() : "—" },
+    { title: "Actions", key: "actions", width: 120, render: (_, row) => <Button size="small" icon={<EyeOutlined />} onClick={() => setViewing(row)}>Review</Button> },
+  ];
+  const hierarchy = viewing ? hierarchyFor(viewing) : {};
+  return <section className="admin-manager"><div className="admin-record-heading"><div><Typography.Title level={4}>Pending submissions</Typography.Title><Typography.Text type="secondary">View the full submission before approving, rejecting, or deleting it.</Typography.Text></div><Tag color="gold">{pending.length} pending</Tag></div>{pending.length ? <Table rowKey={row => `${row.content_table}-${row.id}`} size="small" columns={columns} dataSource={pending} pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: "max-content" }} /> : <Empty description="No content is waiting for review." />}
+    <Modal title="Review submission" open={Boolean(viewing)} onCancel={() => setViewing(null)} footer={<Space wrap><Button onClick={() => setViewing(null)}>Close</Button><Popconfirm title="Delete this submission permanently?" onConfirm={() => deleteSubmission(viewing)}><Button danger icon={<DeleteOutlined />}>Delete</Button></Popconfirm><Button danger icon={<CloseOutlined />} onClick={() => { setRejecting(viewing); setViewing(null); rejectForm.resetFields(); }}>Reject</Button><Button type="primary" icon={<CheckOutlined />} loading={saving} onClick={() => review(viewing, "APPROVED")}>Approve</Button></Space>} width={760} destroyOnClose>
+      {viewing && <div className="moderation-preview"><Typography.Paragraph type="secondary">{hierarchy.semester?.name || "Semester"} / {hierarchy.subject?.code} {hierarchy.subject?.name} / Unit {hierarchy.unit?.unit_number}: {hierarchy.unit?.title}</Typography.Paragraph><Typography.Title level={4}>{viewing.content_table === "questions" ? "Question" : viewing.title}</Typography.Title>{viewing.content_table === "questions" ? <><Typography.Paragraph>{viewing.question}</Typography.Paragraph>{viewing.topic && <Typography.Paragraph><b>Topic:</b> {viewing.topic}</Typography.Paragraph>}{viewing.answer && <Card size="small" title="Answer / solution"><MarkdownViewer content={viewing.answer} /></Card>}<Space><Tag>{viewing.question_type}</Tag><Tag>{viewing.difficulty}</Tag>{viewing.marks && <Tag>{viewing.marks} marks</Tag>}</Space></> : <><Tag color="magenta">{resourceTypes.find(type => type.value === viewing.resource_type)?.label || viewing.resource_type}</Tag><Card size="small" className="moderation-content"><MarkdownViewer content={viewing.content} /></Card></>}</div>}
+    </Modal><Modal title="Reject submission" open={Boolean(rejecting)} onCancel={() => setRejecting(null)} onOk={() => rejectForm.submit()} confirmLoading={saving} okText="Reject submission" okButtonProps={{ danger: true }}><Form form={rejectForm} layout="vertical" onFinish={values => review(rejecting, "REJECTED", values.reason)}><Form.Item name="reason" label="Rejection reason (optional)"><Input.TextArea rows={4} placeholder="Tell the contributor what needs to change" /></Form.Item></Form></Modal></section>;
+}
+
+export default function Admin({ adminId }) {
   const { selectedSemesterId } = useContext(SemesterContext);
   const [semesters, setSemesters] = useState([]);
   const [subjects, setSubjects] = useState([]);
   const [units, setUnits] = useState([]);
   const [resources, setResources] = useState([]);
   const [questions, setQuestions] = useState([]);
+  const [shortNotes, setShortNotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const readOnly =
     appConfig.dataSource.toUpperCase() !== "SUPABASE" || !supabase;
@@ -404,13 +480,15 @@ export default function Admin() {
       dataService.getAllUnits(),
       dataService.getAllResources(),
       dataService.getAllQuestions(),
+      dataService.getAllShortNotes(),
     ]).then(
-      ([semesterRows, subjectRows, unitRows, resourceRows, questionRows]) => {
+      ([semesterRows, subjectRows, unitRows, resourceRows, questionRows, shortNoteRows]) => {
         setSemesters(semesterRows);
         setSubjects(subjectRows);
         setUnits(unitRows);
         setResources(resourceRows);
         setQuestions(questionRows);
+        setShortNotes(shortNoteRows);
       },
     );
   useEffect(() => {
@@ -423,7 +501,7 @@ export default function Admin() {
     const subject = subjects.find((item) => item.id === unit.subject_id);
     return {
       value: unit.id,
-      label: `${subject?.code || ""} - Unit ${unit.unit_number}: ${unit.title}`,
+      label: `${semesters.find(item => item.id === subject?.semester_id)?.name || "Semester"} / ${subject?.code || ""} - Unit ${unit.unit_number}: ${unit.title}`,
     };
   });
   const subjectOptions = subjects.map((subject) => ({
@@ -470,6 +548,26 @@ export default function Admin() {
   };
 
   const tabs = [
+    {
+      key: "users",
+      label: <span><TeamOutlined /> Users</span>,
+      children: <AdminUsers />,
+    },
+    {
+      key: "study-materials",
+      label: <span><FileTextOutlined /> Study Materials</span>,
+      children: <StudyMaterialsLibrary admin adminId={adminId} selectedSemesterId={selectedSemesterId} />,
+    },
+    {
+      key: "moderation",
+      label: <span><CheckOutlined /> Moderation</span>,
+      children: <ModerationQueue resources={resources} questions={questions} semesters={semesters} subjects={subjects} units={units} adminId={adminId} reload={reload} />,
+    },
+    {
+      key: "short-notes",
+      label: <span><FileTextOutlined /> Unit Short Notes</span>,
+      children: <Manager table="unit_short_notes" title="Unit short note" rows={shortNotes} readOnly={readOnly} reload={reload} addMethod="addShortNote" options={{ unit_id: unitOptions }} fields={[{ name: "unit_id", label: "Semester / Subject / Unit", type: "select", source: "unit_id", required: true }, { name: "content", label: "Short note (Markdown)", type: "markdown", required: true }]} columns={[{ name: "unit_id", title: "Unit", render: value => unitOptions.find(option => option.value === value)?.label || value }, { name: "content", title: "Short note", render: value => String(value || "").slice(0, 120) }]} />,
+    },
     {
       key: "semester",
       label: (
@@ -674,6 +772,7 @@ export default function Admin() {
           columns={[
             { name: "title", title: "Title" },
             { name: "resource_type", title: "Type" },
+            { name: "status", title: "Status", render: value => <Tag color={value === "APPROVED" ? "green" : value === "REJECTED" ? "red" : "gold"}>{value || "APPROVED"}</Tag> },
             {
               name: "unit_id",
               title: "Unit",
@@ -739,6 +838,7 @@ export default function Admin() {
           columns={[
             { name: "question", title: "Question" },
             { name: "topic", title: "Topic" },
+            { name: "status", title: "Status", render: value => <Tag color={value === "APPROVED" ? "green" : value === "REJECTED" ? "red" : "gold"}>{value || "APPROVED"}</Tag> },
             { name: "question_type", title: "Type" },
             { name: "marks", title: "Marks" },
           ]}
@@ -781,7 +881,7 @@ export default function Admin() {
       <Card className="admin-workspace" loading={loading}>
         <Tabs
           className="admin-workspace-tabs"
-          defaultActiveKey="semester"
+          defaultActiveKey="moderation"
           items={tabs}
         />
       </Card>

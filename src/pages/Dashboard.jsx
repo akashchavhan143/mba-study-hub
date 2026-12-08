@@ -1,5 +1,5 @@
 ﻿import React, { useContext, useEffect, useMemo, useState } from "react";
-import { Button, Input, Spin } from "antd";
+import { Button, Input, notification, Spin } from "antd";
 import { Link } from "react-router-dom";
 import {
   ArrowRightOutlined,
@@ -187,7 +187,16 @@ export default function Dashboard() {
               {!humanRights && s.note && (
                 <div className="numerical-note">
                   <BookOutlined />
-                  <span>{s.note.includes(":") ? <><b>{s.note.slice(0, s.note.indexOf(":") + 1)}</b>{s.note.slice(s.note.indexOf(":") + 1)}</> : s.note}</span>
+                  <span>
+                    {s.note.includes(":") ? (
+                      <>
+                        <b>{s.note.slice(0, s.note.indexOf(":") + 1)}</b>
+                        {s.note.slice(s.note.indexOf(":") + 1)}
+                      </>
+                    ) : (
+                      s.note
+                    )}
+                  </span>
                 </div>
               )}
               <Link className="details-link" to={`/subject/${s.id}`}>

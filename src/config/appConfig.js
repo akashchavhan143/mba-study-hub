@@ -1,6 +1,6 @@
 export const appConfig = {
   appName: "MBA Study Hub",
-  dataSource: import.meta.env.VITE_APP_DATA_SOURCE || "JSON",
+  dataSource: import.meta.env.VITE_APP_DATA_SOURCE || import.meta.env.VITE_DATA_SOURCE || "JSON",
   jsonFallback:
     (import.meta.env.VITE_ENABLE_JSON_FALLBACK || "true") === "true",
   showLoginRegister:

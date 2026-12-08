@@ -16,5 +16,8 @@ export const jsonService = {
   },
   async getAllResources() { return resources; },
   async getAllQuestions() { return questions; },
+  async getShortNoteByUnit() { return null; },
+  async getAllShortNotes() { return []; },
+  async getMySubmissions() { return []; },
   async getAllUnits() { return units; },
 };

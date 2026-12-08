@@ -12,14 +12,18 @@ import {
   HomeOutlined,
   InfoCircleOutlined,
   AppstoreOutlined,
+  FileAddOutlined,
   MoonOutlined,
   SunOutlined,
   SettingOutlined,
   UserOutlined,
+  FolderOpenOutlined,
+  LogoutOutlined,
 } from "@ant-design/icons";
 import {
   Routes,
   Route,
+  Navigate,
   Link,
   useLocation,
   useNavigate,
@@ -35,6 +39,9 @@ import { dataService } from "./services/dataService";
 import { SemesterContext } from "./context/SemesterContext";
 import { supabase } from "./lib/supabaseClient";
 import Auth from "./pages/Auth";
+import Contribute from "./pages/Contribute";
+import StudyMaterials from "./pages/StudyMaterials";
+import UserProfileModal from "./components/UserProfileModal";
 import { appConfig } from "./config/appConfig";
 
 const { Header, Content } = Layout;
@@ -47,22 +54,44 @@ export default function App() {
     () => localStorage.getItem("mba-semester") || "sem1",
   );
   const [dark, setDark] = useState(
-    () => localStorage.getItem("mba-theme") === "dark",
+    () => localStorage.getItem("mba-theme") !== "light",
   );
   const [session, setSession] = useState(null);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [authLoading, setAuthLoading] = useState(Boolean(supabase));
+  const [role, setRole] = useState("user");
+  const [roleLoading, setRoleLoading] = useState(false);
   useEffect(() => {
     if (!supabase) return;
     let alive = true;
     supabase.auth.getSession().then(({ data }) => {
-      if (alive) { setSession(data.session); setAuthLoading(false); }
+      if (alive) { setSession(data.session); setRoleLoading(Boolean(data.session)); setAuthLoading(false); }
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
+      setRoleLoading(Boolean(nextSession));
       setAuthLoading(false);
     });
     return () => { alive = false; subscription.unsubscribe(); };
   }, []);
+  useEffect(() => {
+    const userId = session?.user?.id;
+    if (!userId || !supabase) {
+      setRole("user");
+      setRoleLoading(false);
+      return;
+    }
+    let alive = true;
+    setRoleLoading(true);
+    supabase.from("user_roles").select("role").eq("user_id", userId).maybeSingle()
+      .then(({ data, error }) => {
+        if (!alive) return;
+        setRole(error ? "user" : data?.role || "user");
+      })
+      .catch(() => { if (alive) setRole("user"); })
+      .finally(() => { if (alive) setRoleLoading(false); });
+    return () => { alive = false; };
+  }, [session?.user?.id]);
   useEffect(() => {
     Promise.all([dataService.getSemesters(), dataService.getAllSubjects()])
       .then(([semesterRows, subjectRows]) => {
@@ -97,10 +126,14 @@ export default function App() {
     ? "subjects"
     : location.pathname.startsWith("/numericals")
       ? "resources"
+        : location.pathname.startsWith("/materials")
+          ? "materials"
         : location.pathname.startsWith("/about")
           ? "about"
           : location.pathname.startsWith("/admin")
             ? "admin"
+            : location.pathname.startsWith("/contribute")
+              ? "contribute"
             : "home";
   const changeSemester = (id) => {
     setSelectedSemesterId(id);
@@ -133,6 +166,7 @@ export default function App() {
             <span className="brand-mark">
               <BookOutlined />
             </span>
+             {/* <img src="/brandLogo.png" alt="MBA Study Hub Logo" className="brand-logo" /> */}
             <b>MBA Study Hub</b>
           </Link>
           <span className="brand-divider" />
@@ -152,11 +186,16 @@ export default function App() {
             <Link className={active === "resources" ? "active" : ""} to="/numericals">
               <DownloadOutlined /> Resources
             </Link>
+            {session && <Link className={active === "materials" ? "active" : ""} to="/materials"><FolderOpenOutlined /> Materials</Link>}
             <Link className={active === "about" ? "active" : ""} to="/about">
               <InfoCircleOutlined /> About
             </Link>
-            {session && <Link className={active === "admin" ? "active" : ""} to="/admin"><SettingOutlined /> Admin</Link>}
-            {session ? <button className="nav-auth-button" onClick={() => supabase?.auth.signOut()}><UserOutlined /> Sign out</button> : appConfig.showLoginRegister && <Link className={location.pathname === "/auth" ? "active" : ""} to="/auth"><UserOutlined /> Login / Register</Link>}
+            {session && <Link className={active === "contribute" ? "active" : ""} to="/contribute"><FileAddOutlined /> Contribute</Link>}
+            {session && role === "admin" && <Link className={active === "admin" ? "active" : ""} to="/admin"><SettingOutlined /> Admin</Link>}
+            {session ? <>
+              <button className="nav-profile-button" onClick={() => setProfileOpen(true)} aria-label="Open your profile" title="Your profile"><UserOutlined /><span>Profile</span></button>
+              <button className="nav-auth-button" onClick={() => supabase?.auth.signOut()}><LogoutOutlined /> Sign out</button>
+            </> : appConfig.showLoginRegister && <Link className={location.pathname === "/auth" ? "active" : ""} to="/auth"><UserOutlined /> Login / Register</Link>}
           </nav>
           <Select
             className="semester-switcher"
@@ -195,12 +234,15 @@ export default function App() {
               <Route path="/subject/:subjectId" element={<Subject />} />
               <Route path="/unit/:unitId" element={<UnitDetails />} />
               <Route path="/numericals" element={<Numericals />} />
+              <Route path="/materials" element={authLoading ? <div className="center">Checking sign-in…</div> : session ? <StudyMaterials /> : <Auth supabaseReady={Boolean(supabase)} redirectTo="/materials" />} />
               <Route path="/about" element={<About />} />
               <Route path="/auth" element={<Auth session={session} supabaseReady={Boolean(supabase)} />} />
-              <Route path="/admin" element={authLoading ? <div className="center">Checking sign-in…</div> : session ? <Admin /> : <Auth redirectToAdmin supabaseReady={Boolean(supabase)} />} />
+              <Route path="/contribute" element={authLoading ? <div className="center">Checking sign-in…</div> : session ? <Contribute user={session.user} /> : <Auth supabaseReady={Boolean(supabase)} />} />
+              <Route path="/admin" element={authLoading || roleLoading ? <div className="center">Checking access…</div> : role === "admin" ? <Admin adminId={session?.user?.id} /> : session ? <Navigate to="/contribute" replace /> : <Auth redirectToAdmin supabaseReady={Boolean(supabase)} />} />
             </Routes>
           </Content>
         </SemesterContext.Provider>
+        {session && <UserProfileModal open={profileOpen} onClose={() => setProfileOpen(false)} user={session.user} role={role} />}
       </Layout>
     </ConfigProvider>
   );

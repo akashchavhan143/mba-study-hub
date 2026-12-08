@@ -23,5 +23,8 @@ export const dataService = {
   getQuestionsByUnit: id => safe(p => p.getQuestionsByUnit(id)),
   getAllResources: () => safe(p => p.getAllResources()),
   getAllQuestions: () => safe(p => p.getAllQuestions()),
+  getShortNoteByUnit: unitId => safe(p => p.getShortNoteByUnit(unitId)),
+  getAllShortNotes: () => safe(p => p.getAllShortNotes()),
+  getMySubmissions: userId => safe(p => p.getMySubmissions(userId)),
   getAllUnits: () => safe(p => p.getAllUnits())
 };
