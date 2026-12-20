@@ -76,7 +76,7 @@ export default function App() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
-      setRoleLoading(Boolean(nextSession));
+      // setRoleLoading(Boolean(nextSession));
       setAuthLoading(false);
     });
     return () => {
@@ -224,9 +224,9 @@ export default function App() {
             <Link className={active === "about" ? "active" : ""} to="/about">
               <InfoCircleOutlined /> About
             </Link>
-            <Link className={active === "test" ? "active" : ""} to="/test">
+            {/* <Link className={active === "test" ? "active" : ""} to="/test">
               <InfoCircleOutlined /> Test
-            </Link>
+            </Link> */}
             {session && (
               <Link
                 className={active === "contribute" ? "active" : ""}

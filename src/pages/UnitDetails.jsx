@@ -62,6 +62,9 @@ export default function UnitDetails() {
       alive = false;
     };
   }, [unitId]);
+  const handleBackeClick = () => {
+    window.history.back();
+  };
   if (loading)
     return (
       <div className="center">
@@ -209,8 +212,8 @@ export default function UnitDetails() {
   ];
   return (
     <main className="detail-page unit-detail-page">
-      <Link to="/" className="back-link">
-        <ArrowLeftOutlined /> Subjects
+      <Link className="back-link" onClick={handleBackeClick}>
+        <ArrowLeftOutlined /> Back
       </Link>
       <section className="detail-hero">
         <div className="detail-icon">
