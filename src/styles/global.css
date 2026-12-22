@@ -1537,6 +1537,7 @@ body {
   margin: 3px 0 0;
   font-size: 12px;
 }
+.unit-topic-content .markdown-viewer p { margin: 0; font-weight: 650; }
 .resource-list .ant-list-items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1605,9 +1606,9 @@ body {
   font-size: 17px;
 }
 .numerical-content {
-  white-space: pre-wrap;
   line-height: 1.65;
 }
+.numerical-content > :last-child { margin-bottom: 0; }
 .numericals-empty {
   padding: 48px 15px;
 }
@@ -2302,6 +2303,9 @@ body {
 }
 .moderation-preview .ant-tag {
   margin-top: 8px;
+}
+.moderation-preview .moderation-submitter {
+  margin-bottom: 14px;
 }
 .theme-dark .unit-short-note > .ant-card-head {
   color: #ff7aa8;
@@ -3276,4 +3280,198 @@ body {
 
 .voice-language-popup .ant-select {
   width: 100%;
+}
+
+/* Keep the study pages usable at phone widths, including long Markdown notes. */
+@media (max-width: 760px) {
+  #root,
+  .app-layout,
+  .app-layout > .content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 40px 38px 38px;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+
+  .topbar .brand {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    font-size: clamp(16px, 5vw, 20px);
+  }
+
+  .topbar .brand b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .topbar .semester-switcher,
+  .topbar .main-nav {
+    grid-column: 1 / -1;
+  }
+
+  .topbar .main-nav {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .topbar .main-nav::-webkit-scrollbar,
+  .unit-detail-page .ant-tabs-nav-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar .main-nav a {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+
+  .detail-page.unit-detail-page,
+  .detail-page.numericals-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 9px 26px;
+  }
+
+  .unit-detail-page .detail-hero {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 13px;
+    margin-bottom: 14px;
+  }
+
+  .unit-detail-page .detail-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+  }
+
+  .unit-detail-page .detail-heading {
+    min-width: 0;
+  }
+
+  .unit-detail-page .detail-heading h2.ant-typography {
+    font-size: clamp(18px, 5vw, 22px);
+    overflow-wrap: anywhere;
+  }
+
+  .unit-detail-page .detail-heading > .markdown-viewer {
+    font-size: 13px;
+  }
+
+  .unit-detail-page .numericals-shortcut {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .unit-content-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .unit-content-card .ant-card-body {
+    min-width: 0;
+    padding: 4px 9px 12px;
+  }
+
+  .unit-detail-page .ant-tabs-nav {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .unit-detail-page .ant-tabs-nav-wrap {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .unit-detail-page .ant-tabs-nav-list {
+    width: max-content;
+    flex-wrap: nowrap;
+  }
+
+  .unit-detail-page .ant-tabs-tab {
+    flex: 0 0 auto;
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .unit-detail-page .ant-tabs-content-holder,
+  .unit-detail-page .ant-tabs-tabpane,
+  .unit-topic-list,
+  .resource-list,
+  .resource-list .ant-list-items,
+  .resource-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .resource-list .ant-list-items,
+  .numerical-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .unit-topic-list .ant-list-item {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .unit-topic-content,
+  .unit-topic-content .markdown-viewer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .markdown-viewer {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .markdown-viewer ul,
+  .markdown-viewer ol {
+    padding-left: 1.25em;
+  }
+
+  .markdown-viewer pre,
+  .markdown-viewer .md-code-block,
+  .markdown-viewer .katex-display,
+  .markdown-viewer .md-mermaid-diagram {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .numerical-card {
+    max-height: none;
+    min-width: 0;
+    overflow: visible;
+  }
 }

@@ -90,7 +90,7 @@ export default function UnitDetails() {
           <List.Item>
             <Card size="small" className="resource-card">
               <Typography.Title level={5}>{item.title}</Typography.Title>
-              <Typography.Paragraph>{item.content}</Typography.Paragraph>
+              {item.content?.trim() && <MarkdownViewer content={item.content} />}
             </Card>
           </List.Item>
         )}
@@ -118,8 +118,8 @@ export default function UnitDetails() {
               <span className="topic-number">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div>
-                <strong>{topic}</strong>
+              <div className="unit-topic-content">
+                <MarkdownViewer content={topic} />
               </div>
             </List.Item>
           )}
@@ -191,11 +191,9 @@ export default function UnitDetails() {
           renderItem={(item) => (
             <List.Item>
               <Card size="small" className="resource-card">
-                <Typography.Text strong>{item.question}</Typography.Text>
+                <MarkdownViewer content={item.question || ""} />
                 {item.answer && (
-                  <Typography.Paragraph type="secondary">
-                    {item.answer}
-                  </Typography.Paragraph>
+                  <MarkdownViewer content={item.answer} className="question-answer" />
                 )}
                 {item.marks && <Tag>{item.marks} marks</Tag>}
               </Card>
@@ -222,7 +220,7 @@ export default function UnitDetails() {
         <div className="detail-heading">
           <Tag color="magenta">UNIT {unit.unit_number}</Tag>
           <Typography.Title level={2}>{unit.title}</Typography.Title>
-          <Typography.Paragraph>{unit.description}</Typography.Paragraph>
+          {unit.description && <MarkdownViewer content={unit.description} />}
         </div>
         <Link
           to={`/numericals?unit=${unit.id}`}

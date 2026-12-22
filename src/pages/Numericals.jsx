@@ -4,6 +4,7 @@ import { Button, Card, Empty, Spin, Tag, Typography } from 'antd';
 import { ArrowRightOutlined, CalculatorOutlined } from '@ant-design/icons';
 import { dataService } from '../services/dataService';
 import { SemesterContext } from '../context/SemesterContext';
+import MarkdownViewer from '../components/MarkdownViewer';
 
 export default function Numericals() {
   const { selectedSemesterId } = useContext(SemesterContext);
@@ -25,6 +26,6 @@ export default function Numericals() {
   if (loading) return <div className="center"><Spin size="large" /></div>;
   return <main className="detail-page numericals-page">
     <div className="resource-page-heading"><div className="detail-icon"><CalculatorOutlined /></div><div><Typography.Title level={2}>Solved Numericals</Typography.Title><Typography.Paragraph>Worked problems and calculation practice for the selected semester.</Typography.Paragraph></div></div>
-    {items.length ? <div className="numerical-grid">{items.flatMap(({ unit, resources }) => resources.map(resource => <Card className="numerical-card" key={resource.id}><Tag>Unit {unit.unit_number}</Tag><Typography.Title level={4}>{resource.title}</Typography.Title><Typography.Paragraph className="numerical-content">{resource.content}</Typography.Paragraph><Link to={`/unit/${unit.id}`}><Button type="link">Open unit <ArrowRightOutlined /></Button></Link></Card>))}</div> : <Empty className="numericals-empty" image={Empty.PRESENTED_IMAGE_SIMPLE} description={unitFilter ? 'No solved numericals have been added for this unit yet.' : 'Solved numericals will appear here as they are added by the admin.'}><Link to="/admin"><Button type="primary">Open Admin</Button></Link></Empty>}
+    {items.length ? <div className="numerical-grid">{items.flatMap(({ unit, resources }) => resources.map(resource => <Card className="numerical-card" key={resource.id}><Tag>Unit {unit.unit_number}</Tag><Typography.Title level={4}>{resource.title}</Typography.Title>{resource.content?.trim() && <MarkdownViewer content={resource.content} className="numerical-content" />}<Link to={`/unit/${unit.id}`}><Button type="link">Open unit <ArrowRightOutlined /></Button></Link></Card>))}</div> : <Empty className="numericals-empty" image={Empty.PRESENTED_IMAGE_SIMPLE} description={unitFilter ? 'No solved numericals have been added for this unit yet.' : 'Solved numericals will appear here as they are added by the admin.'}><Link to="/admin"><Button type="primary">Open Admin</Button></Link></Empty>}
   </main>;
 }

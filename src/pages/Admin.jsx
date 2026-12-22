@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Card,
+  Descriptions,
   Empty,
   Form,
   Input,
@@ -30,6 +31,8 @@ import {
   ReadOutlined,
   SettingOutlined,
   TeamOutlined,
+  PhoneOutlined,
+  UserOutlined,
 } from "@ant-design/icons";
 import { dataService } from "../services/dataService";
 import { supabaseAdminService } from "../services/supabaseAdminService";
@@ -411,10 +414,43 @@ function ModerationQueue({ resources, questions, semesters, subjects, units, adm
   const [rejecting, setRejecting] = useState(null);
   const [viewing, setViewing] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [submitterProfiles, setSubmitterProfiles] = useState({});
   const pending = [
     ...resources.filter(row => row.status === "PENDING").map(row => ({ ...row, content_table: "study_resources", content_kind: row.resource_type || "RESOURCE", summary: row.title })),
     ...questions.filter(row => row.status === "PENDING").map(row => ({ ...row, content_table: "questions", content_kind: "QUESTION", summary: row.question })),
   ].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+  useEffect(() => {
+    const userIds = [...new Set(
+      [...resources, ...questions]
+        .filter(row => row.status === "PENDING")
+        .map(row => row.submitted_by)
+        .filter(Boolean),
+    )];
+    if (!supabase || userIds.length === 0) {
+      setSubmitterProfiles({});
+      return undefined;
+    }
+
+    let active = true;
+    supabase
+      .from("user_profiles")
+      .select("user_id,email,display_name,phone_number")
+      .in("user_id", userIds)
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) {
+          setSubmitterProfiles({});
+          return;
+        }
+        setSubmitterProfiles(Object.fromEntries((data || []).map(profile => [profile.user_id, profile])));
+      })
+      .catch(() => {
+        if (active) setSubmitterProfiles({});
+      });
+
+    return () => { active = false; };
+  }, [resources, questions]);
 
   const review = async (row, status, reason = null) => {
     setSaving(true);
@@ -452,13 +488,14 @@ function ModerationQueue({ resources, questions, semesters, subjects, units, adm
   const columns = [
     { title: "Type", dataIndex: "content_kind", key: "content_kind", render: value => value === "QUESTION" ? "Question" : resourceTypes.find(type => type.value === value)?.label || value },
     { title: "Submission", dataIndex: "summary", key: "summary", ellipsis: true },
+    { title: "Submitted by", key: "submitter", render: (_, row) => { const profile = submitterProfiles[row.submitted_by]; return <span className="admin-user-primary">{profile?.display_name || profile?.email || "Unknown user"}<small>{profile?.phone_number || "Phone not provided"}</small></span>; } },
     { title: "Submitted", dataIndex: "created_at", key: "created_at", render: value => value ? new Date(value).toLocaleDateString() : "—" },
     { title: "Actions", key: "actions", width: 120, render: (_, row) => <Button size="small" icon={<EyeOutlined />} onClick={() => setViewing(row)}>Review</Button> },
   ];
   const hierarchy = viewing ? hierarchyFor(viewing) : {};
   return <section className="admin-manager"><div className="admin-record-heading"><div><Typography.Title level={4}>Pending submissions</Typography.Title><Typography.Text type="secondary">View the full submission before approving, rejecting, or deleting it.</Typography.Text></div><Tag color="gold">{pending.length} pending</Tag></div>{pending.length ? <Table rowKey={row => `${row.content_table}-${row.id}`} size="small" columns={columns} dataSource={pending} pagination={{ pageSize: 8, hideOnSinglePage: true }} scroll={{ x: "max-content" }} /> : <Empty description="No content is waiting for review." />}
     <Modal title="Review submission" open={Boolean(viewing)} onCancel={() => setViewing(null)} footer={<Space wrap><Button onClick={() => setViewing(null)}>Close</Button><Popconfirm title="Delete this submission permanently?" onConfirm={() => deleteSubmission(viewing)}><Button danger icon={<DeleteOutlined />}>Delete</Button></Popconfirm><Button danger icon={<CloseOutlined />} onClick={() => { setRejecting(viewing); setViewing(null); rejectForm.resetFields(); }}>Reject</Button><Button type="primary" icon={<CheckOutlined />} loading={saving} onClick={() => review(viewing, "APPROVED")}>Approve</Button></Space>} width={760} destroyOnClose>
-      {viewing && <div className="moderation-preview"><Typography.Paragraph type="secondary">{hierarchy.semester?.name || "Semester"} / {hierarchy.subject?.code} {hierarchy.subject?.name} / Unit {hierarchy.unit?.unit_number}: {hierarchy.unit?.title}</Typography.Paragraph><Typography.Title level={4}>{viewing.content_table === "questions" ? "Question" : viewing.title}</Typography.Title>{viewing.content_table === "questions" ? <><Typography.Paragraph>{viewing.question}</Typography.Paragraph>{viewing.topic && <Typography.Paragraph><b>Topic:</b> {viewing.topic}</Typography.Paragraph>}{viewing.answer && <Card size="small" title="Answer / solution"><MarkdownViewer content={viewing.answer} /></Card>}<Space><Tag>{viewing.question_type}</Tag><Tag>{viewing.difficulty}</Tag>{viewing.marks && <Tag>{viewing.marks} marks</Tag>}</Space></> : <><Tag color="magenta">{resourceTypes.find(type => type.value === viewing.resource_type)?.label || viewing.resource_type}</Tag><Card size="small" className="moderation-content"><MarkdownViewer content={viewing.content} /></Card></>}</div>}
+      {viewing && <div className="moderation-preview"><Descriptions size="small" bordered column={{ xs: 1, sm: 2 }} className="moderation-submitter"><Descriptions.Item label={<><UserOutlined /> Submitted by</>}>{submitterProfiles[viewing.submitted_by]?.display_name || submitterProfiles[viewing.submitted_by]?.email || "Unknown user"}</Descriptions.Item><Descriptions.Item label={<><PhoneOutlined /> Phone number</>}>{submitterProfiles[viewing.submitted_by]?.phone_number || "Not provided"}</Descriptions.Item></Descriptions><Typography.Paragraph type="secondary">{hierarchy.semester?.name || "Semester"} / {hierarchy.subject?.code} {hierarchy.subject?.name} / Unit {hierarchy.unit?.unit_number}: {hierarchy.unit?.title}</Typography.Paragraph><Typography.Title level={4}>{viewing.content_table === "questions" ? "Question" : viewing.title}</Typography.Title>{viewing.content_table === "questions" ? <><Typography.Paragraph>{viewing.question}</Typography.Paragraph>{viewing.topic && <Typography.Paragraph><b>Topic:</b> {viewing.topic}</Typography.Paragraph>}{viewing.answer && <Card size="small" title="Answer / solution"><MarkdownViewer content={viewing.answer} /></Card>}<Space><Tag>{viewing.question_type}</Tag><Tag>{viewing.difficulty}</Tag>{viewing.marks && <Tag>{viewing.marks} marks</Tag>}</Space></> : <><Tag color="magenta">{resourceTypes.find(type => type.value === viewing.resource_type)?.label || viewing.resource_type}</Tag><Card size="small" className="moderation-content"><MarkdownViewer content={viewing.content} /></Card></>}</div>}
     </Modal><Modal title="Reject submission" open={Boolean(rejecting)} onCancel={() => setRejecting(null)} onOk={() => rejectForm.submit()} confirmLoading={saving} okText="Reject submission" okButtonProps={{ danger: true }}><Form form={rejectForm} layout="vertical" onFinish={values => review(rejecting, "REJECTED", values.reason)}><Form.Item name="reason" label="Rejection reason (optional)"><Input.TextArea rows={4} placeholder="Tell the contributor what needs to change" /></Form.Item></Form></Modal></section>;
 }
 
